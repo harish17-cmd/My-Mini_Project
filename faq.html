@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ · Sukesh Stationaries</title>
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    .navbar-brand { font-weight: 600; letter-spacing: 0.5px; }
+    .footer a { text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .offcanvas.offcanvas-start { width: 260px; }
+    .sidebar-icon-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: #212529; text-decoration: none; border-radius: 0.5rem; transition: background 0.2s; }
+    .sidebar-icon-link:hover { background: #f0f2f4; }
+    .account-icon-link { padding: 0.4rem 0.6rem; border-radius: 2rem; color: #495057; font-size: 1.3rem; transition: background 0.2s; }
+    .account-icon-link:hover { background: #e9ecef; }
+    .location-dropdown-btn { background: white; border: 1px solid #ced4da; border-radius: 30px; padding: 0.4rem 1.2rem; font-weight: 500; }
+    .location-dropdown-btn:hover { background: #e7f1ff; border-color: #0d6efd; }
+    .faq-section { max-width: 900px; margin: 0 auto; }
+    .accordion-button:not(.collapsed) { background-color: #e7f1ff; color: #0a58ca; }
+  </style>
+</head>
+<body>
+<!-- ====================  TOP NAVBAR ==================== -->
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
+<a class="navbar-brand" href="#">SUKESH STATIONARIES</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="main_page.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="cart.html">Your Cart</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+<li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- ====================  FAQ SECTION ==================== -->
+<div class="container my-5 faq-section">
+  <h2 class="mb-4 fw-semibold text-center"><i class="bi bi-question-circle me-2"></i>Frequently Asked Questions</h2>
+  <div class="accordion" id="faqAccordion">
+    <!-- Question 1 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="headingOne">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+          What areas do you deliver to?
+        </button>
+      </h2>
+      <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          We deliver to all villages and towns in <strong>Tiruppur district</strong>. From Tiruppur city to remote areas like Uthukuli, Avinashi, and everything in between. If your location is in the dropdown list above, we deliver!
+        </div>
+      </div>
+    </div>
+    <!-- Question 2 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="headingTwo">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+          How long does delivery take?
+        </button>
+      </h2>
+      <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Usually 1–2 business days within Tiruppur city and major towns. Remote villages may take an extra day. We'll keep you updated via SMS.
+        </div>
+      </div>
+    </div>
+    <!-- Question 3 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="headingThree">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+          What payment methods do you accept?
+        </button>
+      </h2>
+      <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          We accept Cash on Delivery (COD), UPI (Google Pay, PhonePe, Paytm), and card payments online. All transactions are secure.
+        </div>
+      </div>
+    </div>
+    <!-- Question 4 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="headingFour">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+          Can I return or exchange an item?
+        </button>
+      </h2>
+      <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Yes, if the item is damaged or defective, you can return it within 7 days. Please contact our support with your order number.
+        </div>
+      </div>
+    </div>
+    <!-- Question 5 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="headingFive">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+          Do you have a minimum order value?
+        </button>
+      </h2>
+      <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          No minimum order! Even if you just need a single pen, we'll deliver it to your doorstep.
+        </div>
+      </div>
+    </div>
+    <!-- Question 6 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="headingSix">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+          How can I track my order?
+        </button>
+      </h2>
+      <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          After placing an order, you'll receive a confirmation email/SMS with a tracking link. You can also check your order status in the "My profile" section.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================  FOOTER (unchanged, but about/contact remain here) ==================== -->
+<footer class="footer bg-dark text-white-50 pt-5 pb-3 mt-5">
+  <div class="container">
+    <div class="row gy-4">
+      <center><div class="col-md-5">
+        <h5 class="text-white">Sukesh Stationaries</h5>
+        <p class="small">Your one-stop online stationery shop for Tiruppur district.<br> We deliver to every village and town with love.</p>
+      </div>
+<hr class="border-secondary">
+    <div class="text-center small">© 2025 Sukesh Stationaries — Serving Tiruppur district only.</div>
+
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Persistent location dropdown script -->
+<script>
+  (function() {
+    const dropdownButton = document.getElementById('locationDropdown');
+    const storageKey = 'sukeshSelectedLocation';
+    const savedLocation = localStorage.getItem(storageKey);
+    if (savedLocation) {
+      dropdownButton.textContent = savedLocation;
+    }
+    document.querySelectorAll('.dropdown-item').forEach(item => {
+      item.addEventListener('click', function(event) {
+        event.preventDefault();
+        const selectedText = this.textContent;
+        dropdownButton.textContent = selectedText;
+        localStorage.setItem(storageKey, selectedText);
+      });
+    });
+  })();
+// Check if user is logged in
+window.onload = function () {
+let loggedIn = localStorage.getItem("isLoggedIn");
+
+if (loggedIn === "true") {
+document.getElementById("logoutBtn").style.display = "block";
+} else {
+window.location.href = "login.html";
+}
+};
+</script>
+</body>
+</html>

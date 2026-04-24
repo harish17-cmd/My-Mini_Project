@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Checkout · Sukesh Stationaries</title>
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    body {
+      background: #f0f2f5;
+    }
+
+    .checkout-card {
+      border: none;
+      border-radius: 1.5rem;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .cart-item-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 0.5rem;
+    }
+
+    .address-card {
+      border: 1px solid #dee2e6;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .address-card.selected {
+      border-color: #0d6efd;
+      background-color: #e7f1ff;
+    }
+
+    .payment-btn {
+      width: 100%;
+      margin-bottom: 0.75rem;
+      border-radius: 2rem;
+      padding: 0.75rem;
+      font-weight: 500;
+    }
+
+    .upi-icon {
+      width: 32px;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR (consistent with other pages) ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">SUKESH STATIONARIES</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="main_page.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== CHECKOUT CONTENT ==================== -->
+  <div class="container my-4">
+    <h2 class="mb-4 fw-semibold"><i class="bi bi-credit-card me-2"></i>Payment for Your Order</h2>
+
+    <div class="row justify-content-center g-5">
+      <!-- COLUMN 1: Your Order -->
+      <div class="col-md-4">
+        <div class="checkout-card card p-4 h-100 mb-0 d-flex flex-column">
+          <h4 class="mb-3"><i class="bi bi-bag-check me-2"></i>Your Order</h4>
+          <div id="cartItemsList" class="mb-3 flex-grow-1">
+            <!-- Cart items will be injected here -->
+          </div>
+          <div class="d-flex justify-content-between border-top pt-3 mt-auto">
+            <h5>Total Amount</h5>
+            <h5 class="text-primary fw-bold" id="totalAmount">₹0</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 2: Delivery Address -->
+      <div class="col-md-4">
+        <div class="checkout-card card p-4 h-100 mb-0 d-flex flex-column">
+          <h4 class="mb-3"><i class="bi bi-geo-alt me-2"></i>Delivery Address</h4>
+          <div id="addressList" class="mb-3 flex-grow-1">
+            <!-- Saved addresses will be displayed here -->
+          </div>
+          <div class="mt-auto">
+            <button class="btn btn-outline-primary btn-sm w-100" onclick="showAddressForm()">
+              <i class="bi bi-plus-circle"></i> Add New Address
+            </button>
+            <div id="addressFormContainer" class="mt-3 d-none">
+              <div class="row g-2">
+                <div class="col-12">
+                  <input type="text" id="addrStreet" class="form-control" placeholder="Street / House No.">
+                </div>
+                <div class="col-6">
+                  <input type="text" id="addrCity" class="form-control" placeholder="City / Town">
+                </div>
+                <div class="col-6">
+                  <input type="text" id="addrPincode" class="form-control" placeholder="Pincode">
+                </div>
+                <div class="col-12">
+                  <input type="tel" id="addrPhone" class="form-control" placeholder="Phone Number (10 digits)">
+                </div>
+                <div class="col-12 mt-2">
+                  <button class="btn btn-success btn-sm" onclick="saveAddress()">Save Address</button>
+                  <button class="btn btn-secondary btn-sm" onclick="hideAddressForm()">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 3: Payment Options -->
+      <div class="col-md-4">
+        <div class="checkout-card card p-4 h-100 mb-0 d-flex flex-column">
+          <h4 class="mb-3"><i class="bi bi-upc-scan me-2"></i>Payment Options</h4>
+          <div id="paymentWarning" class="alert alert-warning small d-none">Please select a delivery address.</div>
+          <div class="mt-auto">
+            <button class="btn btn-outline-primary payment-btn w-100" onclick="payWithUPI('googlepay')">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" width="24"
+                class="me-2"> Google Pay
+            </button>
+            <button class="btn btn-outline-primary payment-btn w-100" onclick="payWithUPI('phonepe')">
+              <img src="phonepe.png" width="30" height="30" alt="phonepe"> PhonePe
+            </button>
+            <button class="btn btn-outline-primary payment-btn w-100" onclick="payWithUPI('paytm')">
+              <img src="paytm.jpg" width="30" height="30" alt="phonepe"> Paytm
+            </button>
+            <button class="btn btn-outline-primary payment-btn w-100" onclick="payWithUPI('other')">
+              <i class="bi bi-upc-scan me-2"></i> Any UPI App
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-dark text-white-50 pt-5 pb-3 mt-5">
+    <div class="container text-center">
+      <h5 class="text-white">Sukesh Stationaries</h5>
+      <p class="small">Your one-stop online stationery shop for Tiruppur district.<br> We deliver to every village and
+        town with love.</p>
+      <hr class="border-secondary">
+      <div class="small">© 2025 Sukesh Stationaries — Serving Tiruppur district only.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ---------- CHECK LOGIN ----------
+    const loggedInUser = localStorage.getItem('sukeshLoggedInUser');
+    if (!loggedInUser) {
+      window.location.href = 'login.html';
+    }
+
+    // ---------- CART DATA ----------
+    let cart = JSON.parse(localStorage.getItem('sukeshCheckout')) || [];
+    let total = 0;
+
+    function loadCart() {
+      const container = document.getElementById('cartItemsList');
+      total = 0; // Reset total before recalculating
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-muted">Your cart is empty. <a href="main_page.html">Continue shopping</a></p>';
+        document.getElementById('totalAmount').innerText = '₹0';
+        return;
+      }
+      let html = '<ul class="list-group list-group-flush">';
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        html += `<li class="list-group-item d-flex justify-content-between align-items-center">
+        <div class="d-flex gap-3 align-items-center">
+          <img src="${item.image || 'https://via.placeholder.com/60?text=Product'}" class="cart-item-img" onerror="this.src='https://via.placeholder.com/60?text=Product'">
+          <div>
+            <strong>${item.name}</strong><br>
+            <small>Qty: ${item.quantity} × ₹${item.price}</small>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="fw-bold">₹${itemTotal}</span>
+          <button class="btn btn-sm btn-outline-danger" onclick="removeFromCart(${index})" title="Remove item"><i class="bi bi-trash"></i></button>
+        </div>
+      </li>`;
+      });
+      html += '</ul>';
+      container.innerHTML = html;
+      document.getElementById('totalAmount').innerHTML = `₹${total}`;
+    }
+    loadCart();
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('sukeshCheckout', JSON.stringify(cart));
+      loadCart();
+    }
+
+    // ---------- ADDRESS MANAGEMENT ----------
+    let addresses = JSON.parse(localStorage.getItem('sukeshAddresses')) || [];
+    let selectedAddressId = localStorage.getItem('selectedAddressId') || null;
+
+    function displayAddresses() {
+      const container = document.getElementById('addressList');
+      if (addresses.length === 0) {
+        container.innerHTML = '<p class="text-muted">No addresses saved. Add one below.</p>';
+        return;
+      }
+      let html = '';
+      addresses.forEach((addr, idx) => {
+        const isSelected = (selectedAddressId == idx);
+        html += `
+        <div class="address-card ${isSelected ? 'selected' : ''}" onclick="selectAddress(${idx})">
+          <div class="d-flex justify-content-between">
+            <div>
+              <strong>${addr.street}, ${addr.city} - ${addr.pincode}</strong><br>
+              Phone: ${addr.phone}
+            </div>
+            ${isSelected ? '<i class="bi bi-check-circle-fill text-primary fs-5"></i>' : ''}
+          </div>
+          <button class="btn btn-sm btn-outline-danger mt-2" onclick="event.stopPropagation(); deleteAddress(${idx})">Remove</button>
+        </div>
+      `;
+      });
+      container.innerHTML = html;
+    }
+
+    function selectAddress(idx) {
+      selectedAddressId = idx;
+      localStorage.setItem('selectedAddressId', idx);
+      displayAddresses();
+      document.getElementById('paymentWarning').classList.add('d-none');
+    }
+
+    function deleteAddress(idx) {
+      addresses.splice(idx, 1);
+      localStorage.setItem('sukeshAddresses', JSON.stringify(addresses));
+      if (selectedAddressId == idx) {
+        selectedAddressId = null;
+        localStorage.removeItem('selectedAddressId');
+      } else if (selectedAddressId > idx) {
+        selectedAddressId--;
+        localStorage.setItem('selectedAddressId', selectedAddressId);
+      }
+      displayAddresses();
+    }
+
+    function showAddressForm() {
+      document.getElementById('addressFormContainer').classList.remove('d-none');
+    }
+    function hideAddressForm() {
+      document.getElementById('addressFormContainer').classList.add('d-none');
+    }
+    function saveAddress() {
+      const street = document.getElementById('addrStreet').value.trim();
+      const city = document.getElementById('addrCity').value.trim();
+      const pincode = document.getElementById('addrPincode').value.trim();
+      const phone = document.getElementById('addrPhone').value.trim();
+      if (!street || !city || !pincode || !phone) {
+        alert('Please fill all address fields');
+        return;
+      }
+      if (!/^\d{6}$/.test(pincode)) {
+        alert('Pincode must be 6 digits');
+        return;
+      }
+      if (!/^\d{10}$/.test(phone)) {
+        alert('Phone number must be 10 digits');
+        return;
+      }
+      addresses.push({ street, city, pincode, phone });
+      localStorage.setItem('sukeshAddresses', JSON.stringify(addresses));
+      if (addresses.length === 1) selectAddress(0);
+      hideAddressForm();
+      document.getElementById('addrStreet').value = '';
+      document.getElementById('addrCity').value = '';
+      document.getElementById('addrPincode').value = '';
+      document.getElementById('addrPhone').value = '';
+      displayAddresses();
+    }
+
+    displayAddresses();
+
+    // ---------- UPI PAYMENT ----------
+    // Replace with your actual UPI ID (e.g., sukesh@okhdfcbank)
+    const MERCHANT_UPI_ID = "sukesh@okhdfcbank";   // <-- CHANGE THIS TO YOUR REAL UPI ID
+    const MERCHANT_NAME = "Sukesh Stationaries";
+
+    function payWithUPI(app) {
+      if (!selectedAddressId && addresses.length === 0) {
+        document.getElementById('paymentWarning').classList.remove('d-none');
+        return;
+      }
+      if (cart.length === 0) {
+        alert('Your cart is empty. Add items before checkout.');
+        return;
+      }
+      const amount = total;
+      if (amount <= 0) {
+        alert('Total amount is zero. Add products to cart.');
+        return;
+      }
+      const upiIntent = `upi://pay?pa=${MERCHANT_UPI_ID}&pn=${MERCHANT_NAME}&am=${amount}&cu=INR`;
+      // For specific apps, we can use app-specific package names, but the generic intent works on most devices.
+      // If on mobile, the default UPI intent will prompt the user to choose an app.
+      // For app-specific deep links, we can add them, but not necessary.
+      window.location.href = upiIntent;
+      // After payment, we would normally get a callback, but since we redirect away,
+      // we can optionally clear the cart after a short delay (but user might come back).
+      // For demo, we'll clear cart after payment attempt and show a message.
+      setTimeout(() => {
+        // Optional: clear cart after payment (assuming success)
+        // localStorage.removeItem('sukeshCheckout');
+        // alert('Payment initiated. Please complete the transaction in your UPI app.');
+      }, 500);
+    }
+  </script>
+</body>
+
+</html>

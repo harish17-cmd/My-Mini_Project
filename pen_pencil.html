@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pen & Pencil · Sukesh Stationaries</title>
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    .navbar-brand { font-weight: 600; letter-spacing: 0.5px; }
+    .footer a { text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .offcanvas.offcanvas-start { width: 260px; }
+    .sidebar-icon-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: #212529; text-decoration: none; border-radius: 0.5rem; transition: background 0.2s; }
+    .sidebar-icon-link:hover { background: #f0f2f4; }
+    .account-icon-link { padding: 0.4rem 0.6rem; border-radius: 2rem; color: #495057; font-size: 1.3rem; transition: background 0.2s; }
+    .account-icon-link:hover { background: #e9ecef; }
+    .location-dropdown-btn { background: white; border: 1px solid #ced4da; border-radius: 30px; padding: 0.4rem 1.2rem; font-weight: 500; }
+    .location-dropdown-btn:hover { background: #e7f1ff; border-color: #0d6efd; }
+    .product-card { transition: transform 0.2s, box-shadow 0.2s; border: none; border-radius: 1rem; overflow: hidden; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 1rem 2rem rgba(0,0,0,0.1); }
+    .toast-notification { position: fixed; bottom: 20px; right: 20px; background: #198754; color: white; padding: 12px 24px; border-radius: 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1100; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+    .toast-notification.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<!-- Toast for add to cart confirmation -->
+<div id="cartToast" class="toast-notification">✅ Item added to cart</div>
+<!-- ====================  TOP NAVBAR ==================== -->
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
+<a class="navbar-brand" href="#">SUKESH STATIONARIES</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="main_page.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="cart.html">Your Cart</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+<li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+<li class="nav-item">
+<button class="btn btn-danger ms-2" onclick="logout()">Logout</button>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- ====================  LOCATION DROPDOWN (persistent) ==================== -->
+<div class="container mt-4">
+  <div class="d-flex align-items-center flex-wrap bg-light p-3 rounded-4">
+    <span class="me-3 fw-semibold text-secondary"><i class="bi bi-geo-alt-fill text-danger me-1"></i>Delivery in Tiruppur district:</span>
+    <div class="dropdown">
+      <button class="btn location-dropdown-btn dropdown-toggle" type="button" id="locationDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        Select village / town
+      </button>
+      <ul class="dropdown-menu" aria-labelledby="locationDropdown" style="max-height: 300px; overflow-y: auto;">
+        <li><a class="dropdown-item" href="#">Tiruppur Old Bus Stand</a></li>
+        <li><a class="dropdown-item" href="#">Palayakadu</a></li>
+        <li><a class="dropdown-item" href="#">Mannarai</a></li>
+        <li><a class="dropdown-item" href="#">Periyapalayam</a></li>
+        <li><a class="dropdown-item" href="#">Kavundampalayam</a></li>
+        <li><a class="dropdown-item" href="#">Uthukuli</a></li>
+        <li><a class="dropdown-item" href="#">Uthukuli R.S</a></li>
+        <li><a class="dropdown-item" href="#">Sedarpalayam</a></li>
+        <li><a class="dropdown-item" href="#">Varansipalayam</a></li>
+        <li><a class="dropdown-item" href="#">Vaavipalayam</a></li>
+        <li><a class="dropdown-item" href="#">Neruperuchal</a></li>
+        <li><a class="dropdown-item" href="#">Thotathupalayam</a></li>
+        <li><a class="dropdown-item" href="#">Pooluvapatti</a></li>
+        <li><a class="dropdown-item" href="#">Avinashi</a></li>
+        <li><a class="dropdown-item" href="#">Tiruppur New Bus Stand</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====================  PAGE TITLE ==================== -->
+<div class="container my-4">
+  <h2 class="fw-semibold"><i class="bi bi-pencil-fill text-primary me-2"></i>Pen & Pencil Collection</h2>
+  <p class="text-secondary">Explore our wide range of pens, pencils, and art supplies.</p>
+</div>
+
+<!-- ====================  STATIC PRODUCT GRID ==================== -->
+<div class="container my-4">
+  <div class="row g-4">
+
+    <!-- Flair Inky Robot -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="201" data-name="Flair Inky Robot" data-price="40" data-image="images/flair-inky-robot.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="flair-inky-robot.jpg" width="150" height="150" alt="Flair Inky Robot" class="img-fluid"></center><br><br><br><br>
+        <div class="card-body">
+          <h6 class="card-title">Flair Inky Robot</h6>
+          <p class="text-primary fw-bold mb-2">₹40</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flair Inky Carbure -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="202" data-name="Flair Inky Carbure" data-price="50" data-image="images/flair-inky-carbure.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="flair-inky-carbure.jpg" width="150" height="150" alt="Flair Inky Carbure" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Flair Inky Carbure</h6>
+          <p class="text-primary fw-bold mb-2">₹50</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flair Inky Pop -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="203" data-name="Flair Inky Pop" data-price="60" data-image="images/flair-inky-pop.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="flair-inky-pop.jpg" width="150" height="150" alt="Flair Inky Pop" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Flair Inky Pop</h6>
+          <p class="text-primary fw-bold mb-2">₹60</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hauser XO -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="204" data-name="Hauser XO" data-price="60" data-image="images/hauser-xo.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="hauser-xo.jpg" width="150" height="150" alt="Hauser XO" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Hauser XO</h6>
+          <p class="text-primary fw-bold mb-2">₹60</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flair Nova -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="205" data-name="Flair Nova" data-price="75" data-image="images/flair-nova.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="flair-nova.jpg" width="150" height="150" alt="Flair Nova" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Flair Nova</h6>
+          <p class="text-primary fw-bold mb-2">₹75</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rorito Fanta Flo ink pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="206" data-name="Rorito Fanta Flo ink pen" data-price="40" data-image="images/rorito-fanta.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="rorito-fanta.jpg" width="150" height="150" alt="Rorito Fanta" class="img-fluid"></center><br>
+        <div class="card-body">
+          <h6 class="card-title">Rorito Fanta Flo ink pen</h6>
+          <p class="text-primary fw-bold mb-2">₹40</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Foundation pen (German Technology) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="207" data-name="Fountain pen (German Technology)" data-price="20" data-image="images/foundation-pen.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="foundation-pen.jpg" width="150" height="150" alt="Foundation pen" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Fountain pen (German Tech)</h6>
+          <p class="text-primary fw-bold mb-2">₹20</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brunzo Foundation pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="208" data-name="Brunzo Fountain pen" data-price="40" data-image="images/brunzo.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="brunzo.jpg" width="150" height="150" alt="Brunzo Foundation" class="img-fluid"></center><br><br>
+        <div class="card-body">
+          <h6 class="card-title">BHIKSHO Fountain pen</h6>
+          <p class="text-primary fw-bold mb-2">₹40</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cello Ball point pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="209" data-name="Cello Ball point pen" data-price="20" data-image="images/cello-ball.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="cello-ball.jpg" width="300" height="300" alt="Cello Ball point" class="img-fluid"></center><br>
+        <div class="card-body">
+          <h6 class="card-title">Cello Ball point pen</h6>
+          <p class="text-primary fw-bold mb-2">₹20</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hauser XO ball point pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="210" data-name="Hauser XO ball point pen" data-price="10" data-image="images/hauser-xo-ball.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="hauser-xo-ball.jpeg" width="150" height="150" alt="Hauser XO ball point" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Hauser XO ball point pen</h6>
+          <p class="text-primary fw-bold mb-2">₹10</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Figo Liquid ball point pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="211" data-name="Figo Liquid ball point pen" data-price="10" data-image="images/figo-liquid.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="figo-liquid.jpg" width="300" height="300" alt="Figo Liquid" class="img-fluid"></center><br>
+        <div class="card-body">
+          <h6 class="card-title">Figo Liquid ball point pen</h6>
+          <p class="text-primary fw-bold mb-2">₹10</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flair Writo Art Gel ball point pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="212" data-name="Flair Writo Art Gel ball point pen" data-price="10" data-image="images/flair-writo.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="yolo-nxt-gel-big.jpg" width="150" height="150" alt="Flair Writo" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Flair Yello Nxt Gel pen</h6>
+          <p class="text-primary fw-bold mb-2">₹10</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pentonic Ball point pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="213" data-name="Pentonic Ball point pen" data-price="10" data-image="images/pentonic.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="pentonic.jpg" width="150" height="150" alt="Pentonic" class="img-fluid"></center><br><br>
+        <div class="card-body">
+          <h6 class="card-title">Pentonic Ball point pen</h6>
+          <p class="text-primary fw-bold mb-2">₹10</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doms Inxify ball point pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="214" data-name="Doms Inxify ball point pen" data-price="15" data-image="images/doms-inxify.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="doms-inxify.jpg" width="150" height="150" alt="Doms Inxify" class="img-fluid"></center><br><br>
+        <div class="card-body">
+          <h6 class="card-title">Doms Inxify ball point pen</h6>
+          <p class="text-primary fw-bold mb-2">₹15</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rorito Streamer ball point pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="215" data-name="Rorito Streamer ball point pen" data-price="7" data-image="images/rorito-streamer.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="rorito-streamer.jpg" width="150" height="100" alt="Rorito Streamer" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Rorito Streamer ball point pen</h6>
+          <p class="text-primary fw-bold mb-2">₹7</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Black & colour stick pens -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="216" data-name="Black & colour stick pens" data-price="50" data-image="images/stick-pens.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="stick-pens.jpg" width="150" height="150" alt="Black & colour stick pens" class="img-fluid"></center><br>      
+ <div class="card-body">
+          <h6 class="card-title">Black & colour stick pens</h6>
+          <p class="text-primary fw-bold mb-2">₹50</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unomax Gel ball point pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="217" data-name="Unomax Gel ball point pen" data-price="10" data-image="images/unomax-gel.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="unomax-gel.jpg" width="150" height="150" alt="Unomax Gel" class="img-fluid"></center><br><br><br>
+        <div class="card-body">
+          <h6 class="card-title">Unomax Gel ball point pen</h6>
+          <p class="text-primary fw-bold mb-2">₹10</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apsara Platinum Kit (pencil kit) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="218" data-name="Apsara Platinum Kit (pencil kit)" data-price="25" data-image="images/apsara-platinum-kit.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="apsara-platinum-kit.jpg" width="150" height="150" alt="Apsara Platinum Kit" class="img-fluid"></center><br><br><br>
+        <div class="card-body">
+          <h6 class="card-title">Apsara Platinum Kit</h6>
+          <p class="text-primary fw-bold mb-2">₹25</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hype Ball point pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="219" data-name="Hype Ball point pen" data-price="6" data-image="images/hype-ball.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="hype-ball.jpg" width="150" height="150" alt="Hype Ball point" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Hype Ball point pen</h6>
+          <p class="text-primary fw-bold mb-2">₹6</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Luxor Fountain pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="220" data-name="Luxar Fountain pen" data-price="100" data-image="images/luxor-fountain.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="luxor-fountain.jpg" width="150" height="150" alt="Luxor Fountain" class="img-fluid"></center><br><br><br>
+        <div class="card-body">
+          <h6 class="card-title">Luxor Fountain pen</h6>
+          <p class="text-primary fw-bold mb-2">₹100</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Fountain pen -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="221" data-name="Hero Fountain pen" data-price="70" data-image="images/hero-fountain.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="hero-fountain.jpg" width="150" height="150" alt="Hero Fountain" class="img-fluid"></center><br><br>
+        <div class="card-body">
+          <h6 class="card-title">Hero Fountain pen</h6>
+          <p class="text-primary fw-bold mb-2">₹70</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nataraj Pencil -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="222" data-name="Nataraj Pencil" data-price="3" data-image="images/nataraj-pencil.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="nataraj-pencil.jpg" width="150" height="150" alt="Nataraj Pencil" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Nataraj Pencil</h6>
+          <p class="text-primary fw-bold mb-2">₹3</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apsara Platinum -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="223" data-name="Apsara Platinum" data-price="6" data-image="images/apsara-platinum.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="apsara-platinum.jpg" width="150" height="150" alt="Apsara Platinum" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Apsara Platinum</h6>
+          <p class="text-primary fw-bold mb-2">₹6</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apsara Mat Magic -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="224" data-name="Apsara Mat Magic" data-price="7" data-image="images/apsara-mat-magic.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="apsara-mat-magic.jpg" width="150" height="150" alt="Apsara Mat Magic" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Apsara Mat Magic</h6>
+          <p class="text-primary fw-bold mb-2">₹7</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hauser XO tip pencil (0.7 mm) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="225" data-name="Hauser XO tip pencil (0.7 mm)" data-price="10" data-image="images/hauser-tip-07.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="hauser-tip-07.jpg" width="150" height="150" alt="Hauser XO tip 0.7mm" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Hauser XO tip pencil (0.7 mm)</h6>
+          <p class="text-primary fw-bold mb-2">₹10</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flair Carbonix Neo (0.7 mm) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="226" data-name="Flair Carbonix Neo (0.7 mm)" data-price="10" data-image="images/flair-carbonix.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="flair-carbonix.jpg" width="200" height="200" alt="Flair Carbonix Neo" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Flair Carbonix Neo (0.7 mm)</h6>
+          <p class="text-primary fw-bold mb-2">₹10</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Figo Tip pencil (0.2 mm) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="227" data-name="Figo Tip pencil (0.2 mm)" data-price="10" data-image="images/figo-tip-02.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="figo-tip-02.jpg" width="275" height="275" alt="Figo Tip 0.2mm" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Figo Tip pencil (0.2 mm)</h6>
+          <p class="text-primary fw-bold mb-2">₹10</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doms Crayons -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="228" data-name="Doms Crayons" data-price="60" data-image="images/doms-crayons.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="doms-crayons.jpg" width="125" height="125" alt="Doms Crayons" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Doms Crayons</h6>
+          <p class="text-primary fw-bold mb-2">₹60</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doms Water colour pencil -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="229" data-name="Doms Water colour pencil" data-price="15" data-image="images/doms-watercolour-pencil.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="doms-watercolour-pencil.jpg" width="150" height="150" alt="Doms Water colour pencil" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Doms Water colour pencil</h6>
+          <p class="text-primary fw-bold mb-2">₹15</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nataraj Colour pencils -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="230" data-name="Nataraj Colour pencils" data-price="25" data-image="images/nataraj-colour-pencils.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="nataraj-colour-pencils.jpg" width="150" height="150" alt="Nataraj Colour pencils" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Nataraj Colour pencils</h6>
+          <p class="text-primary fw-bold mb-2">₹25</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Faber Castell Highlighter -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="231" data-name="Faber Castell Highlighter" data-price="25" data-image="images/faber-highlighter.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="faber-highlighter.jpg" width="150" height="150" alt="Faber Castell Highlighter" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Faber Castell Highlighter</h6>
+          <p class="text-primary fw-bold mb-2">₹25</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tip box Hauser (0.7 mm) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="232" data-name="Tip box Hauser (0.7 mm)" data-price="7" data-image="images/tip-box-hauser.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="tip-box-hauser.jpg" width="150" height="150" alt="Tip box Hauser" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Tip box Hauser (0.7 mm)</h6>
+          <p class="text-primary fw-bold mb-2">₹7</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tip box Flair (2.0 mm) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="233" data-name="Tip box Flair (2.0 mm)" data-price="7" data-image="images/tip-box-flair.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="tip-box-flair.jpg" width="150" height="150" alt="Tip box Flair" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Tip box Flair (2.0 mm)</h6>
+          <p class="text-primary fw-bold mb-2">₹7</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rangeela water colour (₹30) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="234" data-name="Rangeela water colour" data-price="30" data-image="images/rangeela-30.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="rangeela-30.jpg" width="150" height="150" alt="Rangeela water colour" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Rangeela water colour</h6>
+          <p class="text-primary fw-bold mb-2">₹30</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rangeela water colour (₹20) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="235" data-name="Rangeela water colour" data-price="20" data-image="images/rangeela-20.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="rangeela-20.jpg" width="150" height="150" alt="Rangeela water colour" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Rangeela water colour</h6>
+          <p class="text-primary fw-bold mb-2">₹20</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Camel water colour cakes -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="236" data-name="Camel water colour cakes" data-price="24" data-image="images/camel-cakes.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="camel-cakes.jpg" width="150" height="150" alt="Camel water colour cakes" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Camel water colour cakes</h6>
+          <p class="text-primary fw-bold mb-2">₹24</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Camlin water colour -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="237" data-name="Camlin water colour" data-price="30" data-image="images/camlin-watercolour.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="camlin-watercolour.jpg" width="150" height="150" alt="Camlin water colour" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Camlin water colour</h6>
+          <p class="text-primary fw-bold mb-2">₹30</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doms Extra long eraser -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="238" data-name="Doms Extra long eraser" data-price="5" data-image="images/doms-extra-long-eraser.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="doms-extra-long-eraser.jpg" width="150" height="150" alt="Doms Extra long eraser" class="img-fluid"></center><br><br>
+        <div class="card-body">
+          <h6 class="card-title">Doms Extra long eraser</h6>
+          <p class="text-primary fw-bold mb-2">₹5</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doms Long eraser -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="239" data-name="Doms Long eraser" data-price="3" data-image="images/doms-long-eraser.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="doms-long-eraser.jpg" width="150" height="150" alt="Doms Long eraser" class="img-fluid"></center><br><br><br><br>
+        <div class="card-body">
+          <h6 class="card-title">Doms Long eraser</h6>
+          <p class="text-primary fw-bold mb-2">₹3</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doms Colour eraser -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="240" data-name="Doms Colour eraser" data-price="2" data-image="images/doms-colour-eraser.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="doms-colour-eraser.jpg" width="150" height="150" alt="Doms Colour eraser" class="img-fluid"></center><br>
+        <div class="card-body">
+          <h6 class="card-title">Doms Colour eraser</h6>
+          <p class="text-primary fw-bold mb-2">₹2</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nataraj eraser -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="241" data-name="Nataraj eraser" data-price="1" data-image="images/nataraj-eraser.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="nataraj-eraser.jpg" width="250" height="250" alt="Nataraj eraser" class="img-fluid"></center><br>
+        <div class="card-body">
+          <h6 class="card-title">Nataraj eraser</h6>
+          <p class="text-primary fw-bold mb-2">₹1</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apsara Sharpener -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="242" data-name="Apsara Sharpener" data-price="4" data-image="images/apsara-sharpener.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="apsara-sharpener.jpg" width="150" height="150" alt="Apsara Sharpener" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Apsara Sharpener</h6>
+          <p class="text-primary fw-bold mb-2">₹4</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nataraj Sharpener -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="243" data-name="Nataraj Sharpener" data-price="3" data-image="images/nataraj-sharpener.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="nataraj-sharpener.jpg" width="150" height="150" alt="Nataraj Sharpener" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Nataraj Sharpener</h6>
+          <p class="text-primary fw-bold mb-2">₹3</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nataraj short size scale -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="244" data-name="Nataraj short size scale" data-price="5" data-image="images/nataraj-short-scale.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="nataraj-short-scale.jpg" width="55" height="55" alt="Nataraj short scale" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Nataraj short size scale</h6>
+          <p class="text-primary fw-bold mb-2">₹5</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doms short size scale -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="245" data-name="Doms short size scale" data-price="5" data-image="images/doms-short-scale.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="doms-short-scale.jpg" width="150" height="150" alt="Doms short scale" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Doms short size scale</h6>
+          <p class="text-primary fw-bold mb-2">₹5</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nataraj long size scale -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="246" data-name="Nataraj long size scale" data-price="10" data-image="images/nataraj-long-scale.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="nataraj-long-scale.jpg" width="150" height="150" alt="Nataraj long scale" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Nataraj long size scale</h6>
+          <p class="text-primary fw-bold mb-2">₹10</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Camlin long size scale -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="247" data-name="Camlin long size scale" data-price="12" data-image="images/camlin-long-scale.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="camlin-long-scale.jpg" width="150" height="150" alt="Camlin long scale" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Camlin long size scale</h6>
+          <p class="text-primary fw-bold mb-2">₹12</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pooja wooden scale -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="248" data-name="Pooja wooden scale" data-price="18" data-image="images/pooja-wooden-scale.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="pooja-wooden-scale.jpg" width="50" height="50" alt="Pooja wooden scale" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Pooja wooden scale</h6>
+          <p class="text-primary fw-bold mb-2">₹18</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brite ink bottle (₹30) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="249" data-name="Brite ink bottle" data-price="30" data-image="images/brite-ink-30.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="brite-ink-30.jpg" width="150" height="150" alt="Brite ink bottle" class="img-fluid"></center><br>
+        <div class="card-body">
+          <h6 class="card-title">Brite ink bottle</h6>
+          <p class="text-primary fw-bold mb-2">₹30</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brite ink bottle (₹12) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="250" data-name="Bril ink bottle" data-price="12" data-image="images/brite-ink-12.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="brite-ink-12.jpg" width="150" height="150" alt="Brite ink bottle small" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Bril ink bottle</h6>
+          <p class="text-primary fw-bold mb-2">₹12</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Diamond Cartridge -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="251" data-name="Hero Diamond Cartridge" data-price="60" data-image="images/hero-diamond-cartridge.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="hero-diamond-cartridge.jpg" width="125" height="125" alt="Hero Diamond Cartridge" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Hero Diamond Cartridge</h6>
+          <p class="text-primary fw-bold mb-2">₹60</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doms Geometry box -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="252" data-name="Doms Geometry box" data-price="100" data-image="images/doms-geometry.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="doms-geometry.jpg" width="150" height="150" alt="Doms Geometry box" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Doms Geometry box</h6>
+          <p class="text-primary fw-bold mb-2">₹100</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hauser XO Geometry box -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="253" data-name="Hauser XO Geometry box" data-price="110" data-image="images/hauser-geometry.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="hauser-geometry.jpg" width="150" height="150" alt="Hauser XO Geometry box" class="img-fluid"></center>
+        <div class="card-body">
+          <h6 class="card-title">Hauser XO Geometry box</h6>
+          <p class="text-primary fw-bold mb-2">₹110</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- end row -->
+</div> <!-- end container -->
+
+<!-- ====================  FOOTER (unchanged, but about/contact remain here) ==================== -->
+<footer class="footer bg-dark text-white-50 pt-5 pb-3 mt-5">
+  <div class="container">
+    <div class="row gy-4">
+      <center><div class="col-md-5">
+        <h5 class="text-white">Sukesh Stationaries</h5>
+        <p class="small">Your one-stop online stationery shop for Tiruppur district.<br> We deliver to every village and town with love.</p>
+      </div>
+<hr class="border-secondary">
+    <div class="text-center small">© 2025 Sukesh Stationaries — Serving Tiruppur district only.</div>
+
+  </div>
+</footer>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom script for location and cart -->
+<script>
+  (function() {
+    // Persistent Location Dropdown
+    const dropdownButton = document.getElementById('locationDropdown');
+    const storageKey = 'sukeshSelectedLocation';
+    const savedLocation = localStorage.getItem(storageKey);
+    if (savedLocation) {
+      dropdownButton.textContent = savedLocation;
+    }
+    document.querySelectorAll('.dropdown-item').forEach(item => {
+      item.addEventListener('click', function(event) {
+        event.preventDefault();
+        const selectedText = this.textContent;
+        dropdownButton.textContent = selectedText;
+        localStorage.setItem(storageKey, selectedText);
+      });
+    });
+
+  (function() {
+    // Wait for the page to fully load
+    window.addEventListener('DOMContentLoaded', function() {
+      // Select all "Add to cart" buttons
+      const addToCartButtons = document.querySelectorAll('.add-to-cart');
+      
+      addToCartButtons.forEach(function(btn) {
+        // Get the parent product-item
+        const productItem = btn.closest('.product-item');
+        if (!productItem) return;
+        
+        // Get product details from data attributes
+        const id = productItem.dataset.id;
+        const name = productItem.dataset.name;
+        const price = parseFloat(productItem.dataset.price);
+        const image = productItem.dataset.image;
+        
+        // Create the Buy Now button
+        const buyNowBtn = document.createElement('button');
+        buyNowBtn.textContent = 'Buy Now';
+        buyNowBtn.className = 'btn btn-sm btn-success w-100 rounded-pill mb-2'; // Bootstrap classes
+        buyNowBtn.style.marginBottom = '8px';
+        
+        // Insert the Buy Now button before the Add to Cart button
+        btn.parentNode.insertBefore(buyNowBtn, btn);
+        
+        // Add click event to Buy Now button
+        buyNowBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          // Create a product object
+          const product = { id, name, price, image, quantity: 1 };
+          // Get existing cart or create new
+          let cart = JSON.parse(localStorage.getItem('sukeshCart')) || [];
+          // Check if already in cart (optional: you can replace cart with just this item)
+          // For Buy Now, we can either add to cart and redirect, or directly redirect with single item.
+          // Simpler: add to cart then go to checkout
+          const existing = cart.find(item => item.id == id);
+          if (existing) {
+            existing.quantity += 1;
+          } else {
+            cart.push(product);
+          }
+          localStorage.setItem('sukeshCart', JSON.stringify(cart));
+          localStorage.setItem('sukeshCheckout', JSON.stringify([product]));
+          // Redirect to checkout page
+          window.location.href = 'checkout.html';
+        });
+      });
+    });
+  })();
+    // Cart functions
+    const toast = document.getElementById('cartToast');
+    function showToast(msg) {
+      toast.textContent = msg || '✅ Item added to cart';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem('sukeshCart')) || [];
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('sukeshCart', JSON.stringify(cart));
+    }
+
+    function addToCart(product) {
+      let cart = getCart();
+      const existing = cart.find(item => item.id == product.id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      saveCart(cart);
+      showToast(`✅ ${product.name} added to cart`);
+    }
+
+    // Attach event listeners to all "Add to cart" buttons
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const productItem = this.closest('.product-item');
+        if (!productItem) return;
+        const id = productItem.dataset.id;
+        const name = productItem.dataset.name;
+        const price = parseFloat(productItem.dataset.price);
+        const image = productItem.dataset.image;
+        addToCart({ id, name, price, image });
+      });
+    });
+  })();
+// Check if user is logged in
+window.onload = function () {
+let loggedIn = localStorage.getItem("isLoggedIn");
+
+if (loggedIn === "true") {
+document.getElementById("logoutBtn").style.display = "block";
+} else {
+window.location.href = "login.html";
+}
+};
+
+function logout() {
+  localStorage.removeItem("sukeshLoggedInUser");
+  localStorage.removeItem("isLoggedIn");
+  alert("Logged out successfully");
+  window.location.href = "login.html";
+}
+
+</script>
+</body>
+</html>

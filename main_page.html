@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sukesh Stationaries · Tiruppur</title>
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    .navbar-brand {
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .hero-section {
+      background: linear-gradient(145deg, #e9f2ff 0%, #ffffff 100%);
+      padding: 3rem 0;
+      border-radius: 0 0 2rem 2rem;
+    }
+    .product-card {
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 1rem 2rem rgba(0,0,0,0.1);
+    }
+    .footer a {
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    /* offcanvas customization */
+    .offcanvas.offcanvas-start {
+      width: 260px;
+    }
+    .sidebar-icon-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      color: #212529;
+      text-decoration: none;
+      border-radius: 0.5rem;
+      transition: background 0.2s;
+    }
+    .sidebar-icon-link:hover {
+      background: #f0f2f4;
+    }
+    /* top right icons */
+    .account-icon-link {
+      padding: 0.4rem 0.6rem;
+      border-radius: 2rem;
+      color: #495057;
+      font-size: 1.3rem;
+      transition: background 0.2s;
+    }
+    .account-icon-link:hover {
+      background: #e9ecef;
+    }
+    /* location dropdown */
+    .location-dropdown-btn {
+      background: white;
+      border: 1px solid #ced4da;
+      border-radius: 30px;
+      padding: 0.4rem 1.2rem;
+      font-weight: 500;
+    }
+    .location-dropdown-btn:hover {
+      background: #e7f1ff;
+      border-color: #0d6efd;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
+<a class="navbar-brand" href="#">SUKESH STATIONARIES</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="main_page.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="cart.html">Your Cart</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+<li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+<li class="nav-item">
+<button class="btn btn-danger ms-2" onclick="logout()">Logout</button>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- ====================  LOCATION DROPDOWN (persistent) ==================== -->
+<div class="container mt-4">
+  <div class="d-flex align-items-center flex-wrap bg-light p-3 rounded-4">
+    <span class="me-3 fw-semibold text-secondary"><i class="bi bi-geo-alt-fill text-danger me-1"></i>Delivery in Tiruppur district:</span>
+    <div class="dropdown">
+      <button class="btn location-dropdown-btn dropdown-toggle" type="button" id="locationDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        Select village / town
+      </button>
+      <ul class="dropdown-menu" aria-labelledby="locationDropdown" style="max-height: 300px; overflow-y: auto;">
+        <li><a class="dropdown-item" href="#">Tiruppur Old Bus Stand</a></li>
+        <li><a class="dropdown-item" href="#">Palayakadu</a></li>
+        <li><a class="dropdown-item" href="#">Mannarai</a></li>
+        <li><a class="dropdown-item" href="#">Periyapalayam</a></li>
+        <li><a class="dropdown-item" href="#">Kavundampalayam</a></li>
+        <li><a class="dropdown-item" href="#">Uthukuli</a></li>
+        <li><a class="dropdown-item" href="#">Uthukuli R.S</a></li>
+        <li><a class="dropdown-item" href="#">Sedarpalayam</a></li>
+        <li><a class="dropdown-item" href="#">Varansipalayam</a></li>
+        <li><a class="dropdown-item" href="#">Vaavipalayam</a></li>
+        <li><a class="dropdown-item" href="#">Neruperuchal</a></li>
+        <li><a class="dropdown-item" href="#">Thotathupalayam</a></li>
+        <li><a class="dropdown-item" href="#">Pooluvapatti</a></li>
+        <li><a class="dropdown-item" href="#">Avinashi</a></li>
+        <li><a class="dropdown-item" href="#">Tiruppur New Bus Stand</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Location dropdown - persistent selection using localStorage
+  (function() {
+    const dropdownButton = document.getElementById('locationDropdown');
+    const storageKey = 'sukeshSelectedLocation';
+
+    // Load saved location on page load
+    const savedLocation = localStorage.getItem(storageKey);
+    if (savedLocation) {
+      dropdownButton.textContent = savedLocation;
+    }
+
+    // Update on click and save
+    document.querySelectorAll('.dropdown-item').forEach(item => {
+      item.addEventListener('click', function(event) {
+        event.preventDefault();
+        const selectedText = this.textContent;
+        dropdownButton.textContent = selectedText;
+        localStorage.setItem(storageKey, selectedText);
+      });
+    });
+  })();
+</script>
+
+<!-- ====================  HERO SECTION (unchanged except removal of quick links) ==================== -->
+<section class="hero-section my-4">
+  <div class="container text-center text-lg-start">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 align="center" style="white-space; nowrap;" class="display-4 fw-bold">EVERYTHING FOR SCHOOL & OFFICE</h1>
+        <p align="center" class="lead">Stationery delivered from <span class="text-primary fw-semibold">Tiruppur</span> to your doorstep.<br>Pens, notebooks, art supplies & more.</p>
+      </div>
+      <div class="col-lg-6 mt-4 mt-lg-0 text-center">
+        <img src="stationary.jpeg" width="550" height="300" alt="fancy"rounded-4 shadow">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================  PRODUCT GRID with updated heading ==================== -->
+<div class="container my-5">
+  <h2 class="mb-4 fw-semibold"><i class="bi bi-tags-fill text-warning me-2"></i>Special offers in Sukesh Stationaries</h2>
+  <div class="row g-4" id="productGrid">
+    <!-- Product 1: Flair Inky-Carbonix -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="1" data-name="Flair Inky-Carbonix" data-price="50" data-image="fountainpen_offer.jpeg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="fountainpen_offer.jpeg" width="150" height="150" alt="pen"></center>
+        <div class="card-body">
+          <h6 class="card-title">Flair Inky-Carbonix</h6>
+          <p class="text-primary fw-bold mb-2">₹50 <span class="text-decoration-line-through text-muted small">₹70</span></p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 2: 256 Pages Notebook -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="2" data-name="256 Pages Notebook" data-price="90" data-image="note_offer.jpeg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="note_offer.jpeg" width="150" height="150" alt="notebook"></center>
+        <div class="card-body">
+          <h6 class="card-title">256 Pages Notebook</h6>
+          <p class="text-primary fw-bold mb-2">₹90 <span class="text-decoration-line-through text-muted small">₹120</span></p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 3: Camlin Water Colour cakes Box -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="3" data-name="Camlin Water Colour cakes Box" data-price="20" data-image="watercolor_offer.jpeg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center> <img src="watercolor_offer.jpg" width="150" height="150" alt="watercolors"></center>
+        <div class="card-body">
+          <h6 class="card-title">Camlin Water Colour cakes Box</h6>
+          <p class="text-primary fw-bold mb-2">₹20 <span class="text-decoration-line-through text-muted small">₹35</span></p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 4: Record Note -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="4" data-name="Record Note" data-price="80" data-image="recordnote_offer.jpeg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="recordnote_offer.jpeg" width="150" height="150" alt="record note"></center>
+        <div class="card-body">
+          <h6 class="card-title">Record Note</h6>
+          <p class="text-primary fw-bold mb-2">₹80 <span class="text-decoration-line-through text-muted small">₹120</span></p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ====================  FEATURED NOTEBOOKS SECTION ==================== -->
+<div class="container my-5">
+  <h2 class="mb-4 fw-semibold"><i class="bi bi-journal-bookmark-fill text-warning me-2"></i>Featured Notebooks</h2>
+  <div class="row g-4">
+    <!-- Product 1: Pinky Note Books -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="5" data-name="Pinky Note Books (Ruled)" data-price="20" data-image="https://via.placeholder.com/150?text=Notebook">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="pinky-notebook.jpeg" width="150" height="150" alt="notebook"></center>
+        <div class="card-body">
+          <h6 class="card-title">Pinky Note Books</h6>
+          <p class="text-secondary small mb-1">Pages: 60 (Ruled)</p>
+          <p class="text-primary fw-bold mb-2">₹20</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 2: Classmate short size (Ruled) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="6" data-name="Classmate Note Books short size (Ruled)" data-price="20" data-image="https://via.placeholder.com/150?text=Notebook">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="classmate-short-ruled.jpeg" width="150" height="150" alt="notebook"></center>
+        <div class="card-body">
+          <h6 class="card-title">Classmate short (Ruled)</h6>
+          <p class="text-secondary small mb-1">Pages: 80</p>
+          <p class="text-primary fw-bold mb-2">₹20</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 3: Hero Diamond King size (Ruled) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="7" data-name="Hero Diamond King size (Ruled)" data-price="40" data-image="https://via.placeholder.com/150?text=Notebook">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="hero-diamond-king-ruled.jpeg" width="150" height="150" alt="notebook"></center>
+        <div class="card-body">
+          <h6 class="card-title">Hero Diamond King (Ruled)</h6>
+          <p class="text-secondary small mb-1">Pages: 160</p>
+          <p class="text-primary fw-bold mb-2">₹40</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 4: Classmate Drawing Book (Long) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="8" data-name="Classmate Drawing Book (Long)" data-price="80" data-image="https://via.placeholder.com/150?text=Drawing+Book">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="classmate-drawing-long.jpeg" width="150" height="150" alt="drawing book"></center>
+        <div class="card-body">
+          <h6 class="card-title">Classmate Drawing Book</h6>
+          <p class="text-secondary small mb-1">Pages: 36 (Long)</p>
+          <p class="text-primary fw-bold mb-2">₹80</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- View all notebooks button -->
+  <div class="text-center mt-4">
+    <a href="notebooks.html" class="btn btn-outline-primary rounded-pill px-4">View All Notebooks <i class="bi bi-arrow-right"></i></a>
+  </div>
+</div>
+
+<!-- ====================  FEATURED PENS & PENCILS SECTION ==================== -->
+<div class="container my-5">
+  <h2 class="mb-4 fw-semibold"><i class="bi bi-pencil-fill text-warning me-2"></i>Featured Pens & Pencils</h2>
+  <div class="row g-4">
+    <!-- Product 1: Flair Inky Robot -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="9" data-name="Flair Inky Robot" data-price="40" data-image="https://via.placeholder.com/150?text=Pen">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="flair-inky-robot.jpg" width="150" height="100" alt="pen"></center><br><br>
+        <div class="card-body">
+          <h6 class="card-title">Flair Inky Robot</h6>
+          <p class="text-primary fw-bold mb-2">₹40</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 2: Hauser XO -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="10" data-name="Hauser XO" data-price="60" data-image="https://via.placeholder.com/150?text=Pen">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="hauser-xo.jpg" width="150" height="150" alt="pen"></center>
+        <div class="card-body">
+          <h6 class="card-title">Hauser XO</h6>
+          <p class="text-primary fw-bold mb-2">₹60</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 3: Apsara Platinum Kit -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="11" data-name="Apsara Platinum Kit (pencil kit)" data-price="25" data-image="https://via.placeholder.com/150?text=Pencil">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="apsara-platinum-kit.jpg" width="150" height="150" alt="pencil"></center>
+        <div class="card-body">
+          <h6 class="card-title">Apsara Platinum Kit</h6>
+          <p class="text-primary fw-bold mb-2">₹25</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 4: Doms Geometry box -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="12" data-name="Doms Geometry box" data-price="100" data-image="https://via.placeholder.com/150?text=Geometry">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="doms-geometry.jpg" width="150" height="150" alt="geometry"></center>
+        <div class="card-body">
+          <h6 class="card-title">Doms Geometry box</h6>
+          <p class="text-primary fw-bold mb-2">₹100</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- View all pens button -->
+  <div class="text-center mt-4">
+    <a href="pen_pencil.html" class="btn btn-outline-primary rounded-pill px-4">View All Pens & Pencils <i class="bi bi-arrow-right"></i></a>
+  </div>
+</div>
+<!-- ==================== FEATURED STATIONARY ITEMS SECTION ==================== -->
+<div class="container my-5">
+  <h2 class="mb-4 fw-semibold"><i class="bi bi-box-seam text-warning me-2"></i>Featured Stationary Items</h2>
+  <div class="row g-4">
+    <!-- Product 1: Wooden Exam Pad -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="401" data-name="Wooden Exam Pad" data-price="40" data-image="wooden.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="wooden.jpg" width="215" height="215" alt="Wooden Exam Pad" class="img-fluid rounded-top"></center>
+        <div class="card-body">
+          <h6 class="card-title">Wooden Exam Pad</h6>
+          <p class="text-primary fw-bold mb-2">₹40</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2: Button Office File (Medium) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="402" data-name="Button Office File (Medium)" data-price="30" data-image="Button Office File (Medium).jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="Button Office File (Medium).jpg" width="150" height="150" alt="Button Office File" class="img-fluid rounded-top"></center>
+        <div class="card-body">
+          <h6 class="card-title">Button Office File (Medium)</h6>
+          <p class="text-primary fw-bold mb-2">₹30</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3: Pencil Box (Medium) -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="403" data-name="Pencil Box (Medium)" data-price="55" data-image="Pencil Box (medium).jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="Pencil Box (medium).jpg" width="150" height="150" alt="Pencil Box" class="img-fluid rounded-top"></center>
+        <div class="card-body">
+          <h6 class="card-title">Pencil Box (Medium)</h6>
+          <p class="text-primary fw-bold mb-2">₹55</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4: Calculator -->
+    <div class="col-6 col-md-4 col-lg-3 product-item" data-id="404" data-name="Calculator" data-price="100" data-image="calculator.jpg">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <center><img src="calculator.jpg" width="150" height="150" alt="Calculator" class="img-fluid rounded-top"></center>
+        <div class="card-body">
+          <h6 class="card-title">Calculator</h6>
+          <p class="text-primary fw-bold mb-2">₹100</p>
+          <button class="btn btn-sm btn-outline-primary w-100 rounded-pill add-to-cart">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- View all pens button -->
+  <div class="text-center mt-4">
+    <a href="School & Office things.html" class="btn btn-outline-primary rounded-pill px-4">View Other Stationary Items <i class="bi bi-arrow-right"></i></a>
+  </div>
+  </div>
+<!-- ====================  FOOTER (unchanged, but about/contact remain here) ==================== -->
+<footer class="footer bg-dark text-white-50 pt-5 pb-3 mt-5">
+  <div class="container">
+    <div class="row gy-4">
+      <center><div class="col-md-5">
+        <h5 class="text-white">Sukesh Stationaries</h5>
+        <p class="small">Your one-stop online stationery shop for Tiruppur district.<br> We deliver to every village and town with love.</p>
+      </div>
+<hr class="border-secondary">
+    <div class="text-center small">© 2025 Sukesh Stationaries — Serving Tiruppur district only.</div>
+
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- optional: any additional script -->
+<script>
+  // Add to cart functionality (place after the location dropdown script)
+
+  // Toast notification for feedback (optional)
+  const toast = document.createElement('div');
+  toast.className = 'toast-notification';
+  toast.style.cssText = 'position:fixed; bottom:20px; right:20px; background:#198754; color:white; padding:12px 24px; border-radius:40px; box-shadow:0 4px 12px rgba(0,0,0,0.15); z-index:1100; opacity:0; transition:opacity 0.3s; pointer-events:none;';
+  document.body.appendChild(toast);  
+function showToast(message) {
+    toast.textContent = message || '✅ Item added to cart';
+    toast.style.opacity = '1';
+    setTimeout(() => toast.style.opacity = '0', 2000);
+  }
+  (function() {
+    // Wait for the page to fully load
+    window.addEventListener('DOMContentLoaded', function() {
+      // Select all "Add to cart" buttons
+      const addToCartButtons = document.querySelectorAll('.add-to-cart');
+      
+      addToCartButtons.forEach(function(btn) {
+        // Get the parent product-item
+        const productItem = btn.closest('.product-item');
+        if (!productItem) return;
+        
+        // Get product details from data attributes
+        const id = productItem.dataset.id;
+        const name = productItem.dataset.name;
+        const price = parseFloat(productItem.dataset.price);
+        const image = productItem.dataset.image;
+        
+        // Create the Buy Now button
+        const buyNowBtn = document.createElement('button');
+        buyNowBtn.textContent = 'Buy Now';
+        buyNowBtn.className = 'btn btn-sm btn-success w-100 rounded-pill mb-2'; // Bootstrap classes
+        buyNowBtn.style.marginBottom = '8px';
+        
+        // Insert the Buy Now button before the Add to Cart button
+        btn.parentNode.insertBefore(buyNowBtn, btn);
+        
+        // Add click event to Buy Now button
+        buyNowBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          // Create a product object
+          const product = { id, name, price, image, quantity: 1 };
+          // Get existing cart or create new
+          let cart = JSON.parse(localStorage.getItem('sukeshCart')) || [];
+          // Check if already in cart (optional: you can replace cart with just this item)
+          // For Buy Now, we can either add to cart and redirect, or directly redirect with single item.
+          // Simpler: add to cart then go to checkout
+          const existing = cart.find(item => item.id == id);
+          if (existing) {
+            existing.quantity += 1;
+          } else {
+            cart.push(product);
+          }
+          localStorage.setItem('sukeshCart', JSON.stringify(cart));
+          localStorage.setItem('sukeshCheckout', JSON.stringify([product]));
+          // Redirect to checkout page
+          window.location.href = 'checkout.html';
+        });
+      });
+    });
+  })();
+  // Cart functions (same as on cart page)
+  function getCart() {
+    return JSON.parse(localStorage.getItem('sukeshCart')) || [];
+  }
+
+  function saveCart(cart) {
+    localStorage.setItem('sukeshCart', JSON.stringify(cart));
+  }
+
+  function addToCart(product) {
+    let cart = getCart();
+    const existing = cart.find(item => item.id === product.id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ ...product, quantity: 1 });
+    }
+    saveCart(cart);
+    showToast(`✅ ${product.name} added to cart`);
+  }
+
+  // Attach event listeners to all "Add to cart" buttons
+  document.querySelectorAll('.add-to-cart').forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      const productItem = this.closest('.product-item');
+      if (!productItem) return;
+      const id = productItem.dataset.id;
+      const name = productItem.dataset.name;
+      const price = parseInt(productItem.dataset.price);
+      const image = productItem.dataset.image;
+      addToCart({ id, name, price, image });
+    });
+  });
+// Check if user is logged in
+window.onload = function () {
+let loggedIn = localStorage.getItem("isLoggedIn");
+
+if (loggedIn === "true") {
+document.getElementById("logoutBtn").style.display = "block";
+} else {
+window.location.href = "login.html";
+}
+};
+function logout() {
+  localStorage.removeItem("sukeshLoggedInUser");
+  localStorage.removeItem("isLoggedIn");
+  alert("Logged out successfully");
+  window.location.href = "login.html";
+}
+</script>
+</body>
+</html>

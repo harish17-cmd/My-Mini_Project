@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us · Sukesh Stationaries</title>
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    .navbar-brand {
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .footer a {
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    .offcanvas.offcanvas-start {
+      width: 260px;
+    }
+    .sidebar-icon-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      color: #212529;
+      text-decoration: none;
+      border-radius: 0.5rem;
+      transition: background 0.2s;
+    }
+    .sidebar-icon-link:hover {
+      background: #f0f2f4;
+    }
+    .account-icon-link {
+      padding: 0.4rem 0.6rem;
+      border-radius: 2rem;
+      color: #495057;
+      font-size: 1.3rem;
+      transition: background 0.2s;
+    }
+    .account-icon-link:hover {
+      background: #e9ecef;
+    }
+    .location-dropdown-btn {
+      background: white;
+      border: 1px solid #ced4da;
+      border-radius: 30px;
+      padding: 0.4rem 1.2rem;
+      font-weight: 500;
+    }
+    .location-dropdown-btn:hover {
+      background: #e7f1ff;
+      border-color: #0d6efd;
+    }
+    .contact-info-card {
+      background: #f8fafc;
+      border-radius: 1.5rem;
+      border: none;
+      transition: transform 0.2s;
+    }
+    .contact-info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .icon-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: #e7f1ff;
+      border-radius: 50%;
+      color: #0d6efd;
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+<!-- ====================  TOP NAVBAR ==================== -->
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
+<a class="navbar-brand" href="#">SUKESH STATIONARIES</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="main_page.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="cart.html">Your Cart</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+<li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- ====================  LOCATION DROPDOWN (persistent) ==================== -->
+<div class="container mt-4">
+  <div class="d-flex align-items-center flex-wrap bg-light p-3 rounded-4">
+    <span class="me-3 fw-semibold text-secondary"><i class="bi bi-geo-alt-fill text-danger me-1"></i>Delivery in Tiruppur district:</span>
+    <div class="dropdown">
+      <button class="btn location-dropdown-btn dropdown-toggle" type="button" id="locationDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        Select village / town
+      </button>
+      <ul class="dropdown-menu" aria-labelledby="locationDropdown" style="max-height: 300px; overflow-y: auto;">
+        <li><a class="dropdown-item" href="#">Tiruppur Old Bus Stand</a></li>
+        <li><a class="dropdown-item" href="#">Palayakadu</a></li>
+        <li><a class="dropdown-item" href="#">Mannarai</a></li>
+        <li><a class="dropdown-item" href="#">Periyapalayam</a></li>
+        <li><a class="dropdown-item" href="#">Kavundampalayam</a></li>
+        <li><a class="dropdown-item" href="#">Uthukuli</a></li>
+        <li><a class="dropdown-item" href="#">Uthukuli R.S</a></li>
+        <li><a class="dropdown-item" href="#">Sedarpalayam</a></li>
+        <li><a class="dropdown-item" href="#">Varansipalayam</a></li>
+        <li><a class="dropdown-item" href="#">Vaavipalayam</a></li>
+        <li><a class="dropdown-item" href="#">Neruperuchal</a></li>
+        <li><a class="dropdown-item" href="#">Thotathupalayam</a></li>
+        <li><a class="dropdown-item" href="#">Pooluvapatti</a></li>
+        <li><a class="dropdown-item" href="#">Avinashi</a></li>
+        <li><a class="dropdown-item" href="#">Tiruppur New Bus Stand</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Location dropdown - persistent selection using localStorage
+  (function() {
+    const dropdownButton = document.getElementById('locationDropdown');
+    const storageKey = 'sukeshSelectedLocation';
+
+    // Load saved location on page load
+    const savedLocation = localStorage.getItem(storageKey);
+    if (savedLocation) {
+      dropdownButton.textContent = savedLocation;
+    }
+
+    // Update on click and save
+    document.querySelectorAll('.dropdown-item').forEach(item => {
+      item.addEventListener('click', function(event) {
+        event.preventDefault();
+        const selectedText = this.textContent;
+        dropdownButton.textContent = selectedText;
+        localStorage.setItem(storageKey, selectedText);
+      });
+    });
+  })();
+</script>
+<!-- ====================  CONTACT PAGE CONTENT ==================== -->
+<div class="container my-5">
+  <!-- page heading -->
+  <div class="text-center mb-5">
+    <h1 class="display-6 fw-bold"><i class="bi bi-telephone-outbound text-primary me-2"></i>Contact Sukesh Stationaries</h1>
+    <p class="lead text-secondary">We're here to help — call, email, or drop us a message.</p>
+  </div>
+
+  <div class="row g-4">
+    <!-- Contact information cards -->
+    <div class="col-lg-4">
+      <div class="card contact-info-card p-4 h-100 shadow-sm">
+        <div class="d-flex align-items-center mb-3">
+          <span class="icon-circle me-3"><i class="bi bi-phone"></i></span>
+          <h5 class="mb-0 fw-semibold">Phone</h5>
+        </div>
+        <p class="mb-1 text-dark">Main contact:</p>
+        <p class="fs-5 fw-bold text-primary">9787917711</p>
+        <p class="text-secondary small"><i class="bi bi-whatsapp me-1"></i> WhatsApp available</p>
+        <p class="mt-3 mb-0 text-secondary">Mon–Sat, 9am – 7pm</p>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card contact-info-card p-4 h-100 shadow-sm">
+        <div class="d-flex align-items-center mb-3">
+          <span class="icon-circle me-3"><i class="bi bi-envelope"></i></span>
+          <h5 class="mb-0 fw-semibold">Email</h5>
+        </div>
+        <p class="mb-1 text-dark">For orders & support:</p>
+        <p class="fs-5 fw-bold text-primary" style="word-break: break-all;">sugeshharesh@gmail.com</p>
+        <p class="mt-3 mb-0 text-secondary">We reply within 24 hours</p>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card contact-info-card p-4 h-100 shadow-sm">
+        <div class="d-flex align-items-center mb-3">
+          <span class="icon-circle me-3"><i class="bi bi-geo-alt"></i></span>
+          <h5 class="mb-0 fw-semibold">Visit us</h5>
+        </div>
+        <p class="mb-1 text-dark">Our Shop:</p>
+        <p class="mb-0">33,Near Vinyangar Kovil Angappanagar,Morattupalayam<br>Uthukuli,Tiruppur 638-752</p>
+      </div>
+    </div>
+  </div>
+  <!-- Contact form & map row -->
+ <div class="row mt-5 g-5">
+    <!-- Contact form -->
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm p-4 rounded-4">
+        <h4 class="mb-4 fw-semibold">Send us a message</h4>
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Your name</label>
+              <input type="text" class="form-control form-control-lg rounded-3">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email address</label>
+              <input type="email" class="form-control form-control-lg rounded-3">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Phone (optional)</label>
+              <input type="tel" class="form-control form-control-lg rounded-3" placeholder="9787917711">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Message</label>
+              <textarea rows="5" class="form-control form-control-lg rounded-3" placeholder="How can we help?"></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5">Send message <i class="bi bi-send ms-2"></i></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+<!-- Map placeholder / image -->
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+        <center><img src="maps.jpeg" width="400" height="400" alt="map placeholder"></center>
+        <div class="p-3 bg-light text-center">
+          <i class="bi bi-pin-map-fill text-primary me-1"></i> We deliver across Tiruppur district
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional contact note -->
+  <div class="bg-primary bg-opacity-10 p-4 rounded-4 mt-5 text-center">
+    <i class="bi bi-chat-quote fs-1 text-primary"></i>
+    <p class="mb-0 fs-5">You can also reach out via the <a href="faq.html" class="fw-semibold">FAQ page</a> or check <a href="reviews.html" class="fw-semibold">customer reviews</a>.</p>
+  </div>
+</div>
+
+<!-- ====================  FOOTER (unchanged, but about/contact remain here) ==================== -->
+<footer class="footer bg-dark text-white-50 pt-5 pb-3 mt-5">
+  <div class="container">
+    <div class="row gy-4">
+      <center><div class="col-md-5">
+        <h5 class="text-white">Sukesh Stationaries</h5>
+        <p class="small">Your one-stop online stationery shop for Tiruppur district.<br> We deliver to every village and town with love.</p>
+      </div>
+<hr class="border-secondary">
+    <div class="text-center small">© 2025 Sukesh Stationaries — Serving Tiruppur district only.</div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+// ---------- CHECK LOGIN STATUS FIRST ----------
+  const loggedInUser = localStorage.getItem('sukeshLoggedInUser');
+  if (!loggedInUser) {
+    // Not logged in → redirect to login page
+    window.location.href = 'login.html';
+  }
+// ---------- LOGOUT FUNCTION ----------
+  window.logout = function() {
+    localStorage.removeItem('sukeshLoggedInUser');
+    localStorage.removeItem('isLoggedIn');
+    alert('Logged out successfully');
+    window.location.href = 'login.html';
+  };
+</script>
+</body>
+</html>

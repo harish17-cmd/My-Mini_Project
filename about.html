@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us · Sukesh Stationaries</title>
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    /* Reset margins and ensure full height layout */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: #f0f2f5;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Main content area that pushes footer down */
+    .main-content {
+      flex: 1 0 auto;
+    }
+
+    /* Navbar (keep as is) */
+    .navbar-brand {
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* Location dropdown */
+    .location-dropdown-btn {
+      background: white;
+      border: 1px solid #ced4da;
+      border-radius: 30px;
+      padding: 0.4rem 1.2rem;
+      font-weight: 500;
+    }
+    .location-dropdown-btn:hover {
+      background: #e7f1ff;
+      border-color: #0d6efd;
+    }
+
+    /* About cards */
+    .about-card {
+      border: none;
+      border-radius: 1.5rem;
+      background: #f8fafc;
+      transition: transform 0.2s;
+    }
+    .about-card:hover {
+      transform: scale(1.02);
+    }
+    .icon-lg {
+      font-size: 2.5rem;
+      color: #0d6efd;
+    }
+
+    /* FULL WIDTH FOOTER - edge to edge */
+    .footer {
+      width: 100%;
+      background-color: #212529 !important;
+      color: rgba(255,255,255,0.5);
+      padding: 2.5rem 0 1rem 0;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    /* Inner container keeps content centered but does NOT restrict background width */
+    .footer .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* Ensure no extra spacing on small screens */
+    .footer .container .row {
+      margin: 0;
+    }
+
+    .footer hr {
+      margin: 1rem auto;
+      width: 100%;
+    }
+
+    /* Remove any default body padding that might create side gaps */
+    body > .container,
+    body > .container-fluid {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">SUKESH STATIONARIES</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="main_page.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html">Your Cart</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== LOCATION DROPDOWN (persistent) ==================== -->
+<div class="container mt-4">
+  <div class="d-flex align-items-center flex-wrap bg-light p-3 rounded-4">
+    <span class="me-3 fw-semibold text-secondary"><i class="bi bi-geo-alt-fill text-danger me-1"></i>Delivery in Tiruppur district:</span>
+    <div class="dropdown">
+      <button class="btn location-dropdown-btn dropdown-toggle" type="button" id="locationDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        Select village / town
+      </button>
+      <ul class="dropdown-menu" aria-labelledby="locationDropdown" style="max-height: 300px; overflow-y: auto;">
+        <li><a class="dropdown-item" href="#">Tiruppur Old Bus Stand</a></li>
+        <li><a class="dropdown-item" href="#">Palayakadu</a></li>
+        <li><a class="dropdown-item" href="#">Mannarai</a></li>
+        <li><a class="dropdown-item" href="#">Periyapalayam</a></li>
+        <li><a class="dropdown-item" href="#">Kavundampalayam</a></li>
+        <li><a class="dropdown-item" href="#">Uthukuli</a></li>
+        <li><a class="dropdown-item" href="#">Uthukuli R.S</a></li>
+        <li><a class="dropdown-item" href="#">Sedarpalayam</a></li>
+        <li><a class="dropdown-item" href="#">Varansipalayam</a></li>
+        <li><a class="dropdown-item" href="#">Vaavipalayam</a></li>
+        <li><a class="dropdown-item" href="#">Neruperuchal</a></li>
+        <li><a class="dropdown-item" href="#">Thotathupalayam</a></li>
+        <li><a class="dropdown-item" href="#">Pooluvapatti</a></li>
+        <li><a class="dropdown-item" href="#">Avinashi</a></li>
+        <li><a class="dropdown-item" href="#">Tiruppur New Bus Stand</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN CONTENT (pushes footer down) ==================== -->
+<main class="main-content">
+  <div class="container my-5">
+    <!-- page heading -->
+    <div class="text-center mb-5">
+      <h1 class="display-6 fw-bold"><i class="bi bi-info-circle text-primary me-2"></i>About Sukesh Stationaries</h1>
+      <p class="lead text-secondary">Your neighbourhood stationery store, now online — serving every corner of Tiruppur district.</p>
+    </div>
+
+    <!-- story & mission cards -->
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card about-card h-100 p-4 shadow-sm">
+          <div class="card-body">
+            <div class="icon-lg mb-3"><i class="bi bi-book-half"></i></div>
+            <h3 class="h5 fw-semibold">Our story</h3>
+            <p>Sukesh Stationaries started in 2015 as a small shop in Tiruppur City. What began with selling notebooks and pens to local students has grown into a trusted name across the district. We understood that students and offices in remote villages often struggled to get quality stationery. So in 2025, we took our passion online — to reach every town and village of Tiruppur with just a click.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card about-card h-100 p-4 shadow-sm">
+          <div class="card-body">
+            <div class="icon-lg mb-3"><i class="bi bi-bullseye"></i></div>
+            <h3 class="h5 fw-semibold">Mission & Values</h3>
+            <p>Our mission is simple: deliver the right stationery at the right time, everywhere in Tiruppur district. We believe in affordability, reliability, and a personal touch. Whether you're in Udumalaipettai or a tiny village like Kolathupalayam, we treat you like a neighbour.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- why choose us (three columns) -->
+    <div class="row mt-5 text-center g-4">
+      <div class="col-md-4">
+        <div class="p-3">
+          <i class="bi bi-truck fs-1 text-primary"></i>
+          <h5 class="mt-3 fw-semibold">Delivery to every village</h5>
+          <p class="text-secondary">We cover all towns and villages in Tiruppur district — from Avinashi to Mulanur. No pincode is too remote.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-3">
+          <i class="bi bi-emoji-smile fs-1 text-primary"></i>
+          <h5 class="mt-3 fw-semibold">Trusted by thousands</h5>
+          <p class="text-secondary">Over 5,000 happy customers and 4.8★ reviews. Our community loves the quality and speed.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-3">
+          <i class="bi bi-tree fs-1 text-primary"></i>
+          <h5 class="mt-3 fw-semibold">Eco‑conscious</h5>
+          <p class="text-secondary">We use minimal plastic packaging and source recycled paper products wherever possible.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== FULL WIDTH FOOTER (edge to edge) ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-12 text-center">
+        <h5 class="text-white">Sukesh Stationaries</h5>
+        <p class="small">Your one-stop online stationery shop for Tiruppur district.<br> We deliver to every village and town with love.</p>
+        <hr class="border-secondary">
+        <div class="small">© 2025 Sukesh Stationaries — Serving Tiruppur district only.</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS + Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Persistent location dropdown
+  (function() {
+    const dropdownButton = document.getElementById('locationDropdown');
+    const storageKey = 'sukeshSelectedLocation';
+    const savedLocation = localStorage.getItem(storageKey);
+    if (savedLocation) {
+      dropdownButton.textContent = savedLocation;
+    }
+    document.querySelectorAll('.dropdown-item').forEach(item => {
+      item.addEventListener('click', function(event) {
+        event.preventDefault();
+        const selectedText = this.textContent;
+        dropdownButton.textContent = selectedText;
+        localStorage.setItem(storageKey, selectedText);
+      });
+    });
+  })();
+
+  // Optional: Check login status if needed
+  window.onload = function() {
+    let loggedIn = localStorage.getItem("isLoggedIn");
+    // you can use this to show/hide elements if needed
+  };
+</script>
+</body>
+</html>

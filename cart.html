@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart · Sukesh Stationaries</title>
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    .navbar-brand { font-weight: 600; letter-spacing: 0.5px; }
+    .footer a { text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .offcanvas.offcanvas-start { width: 260px; }
+    .sidebar-icon-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: #212529; text-decoration: none; border-radius: 0.5rem; transition: background 0.2s; }
+    .sidebar-icon-link:hover { background: #f0f2f4; }
+    .account-icon-link { padding: 0.4rem 0.6rem; border-radius: 2rem; color: #495057; font-size: 1.3rem; transition: background 0.2s; }
+    .account-icon-link:hover { background: #e9ecef; }
+    .location-dropdown-btn { background: white; border: 1px solid #ced4da; border-radius: 30px; padding: 0.4rem 1.2rem; font-weight: 500; }
+    .location-dropdown-btn:hover { background: #e7f1ff; border-color: #0d6efd; }
+    .cart-item-img { width: 80px; height: 80px; object-fit: cover; border-radius: 0.75rem; }
+    .quantity-input { width: 70px; text-align: center; }
+    .cart-table th, .cart-table td { vertical-align: middle; }
+    .summary-card { background: #f8fafc; border-radius: 1.5rem; border: none; }
+  </style>
+</head>
+<body>
+<!-- ====================  TOP NAVBAR ==================== -->
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
+<a class="navbar-brand" href="#">SUKESH STATIONARIES</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="main_page.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="cart.html">Your Cart</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+<li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+<li class="nav-item">
+<button class="btn btn-danger ms-2" onclick="logout()">Logout</button>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Toast for add to cart confirmation -->
+<div id="cartToast" class="toast-notification">✅ Item added to cart</div>
+
+<!-- ====================  CART CONTENT ==================== -->
+<div class="container my-5">
+  <h2 class="mb-4 fw-semibold"><i class="bi bi-cart3 me-2"></i>Your Shopping Cart</h2>
+
+  <div id="cartContainer">
+    <!-- Cart items will be injected by JavaScript -->
+  </div>
+
+  <div id="emptyCartMessage" class="text-center py-5 d-none">
+    <i class="bi bi-bag-x fs-1 text-secondary"></i>
+    <p class="lead mt-3">Your cart is empty.</p>
+    <a href="main_page.html" class="btn btn-primary rounded-pill px-4">Continue Shopping</a>
+  </div>
+</div>
+<!-- ====================  FOOTER (unchanged, but about/contact remain here) ==================== -->
+<footer class="footer bg-dark text-white-50 pt-5 pb-3 mt-5">
+  <div class="container">
+    <div class="row gy-4">
+      <center><div class="col-md-5">
+        <h5 class="text-white">Sukesh Stationaries</h5>
+        <p class="small">Your one-stop online stationery shop for Tiruppur district.<br> We deliver to every village and town with love.</p>
+      </div>
+<hr class="border-secondary">
+    <div class="text-center small">© 2025 Sukesh Stationaries — Serving Tiruppur district only.</div>
+
+  </div>
+</footer>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Cart management script -->
+<script>
+  // 1. Location dropdown - update button text without alert
+  document.querySelectorAll('.dropdown-item').forEach(item => {
+    item.addEventListener('click', function(event) {
+      event.preventDefault();
+      document.getElementById('locationDropdown').textContent = this.textContent;
+    });
+  });
+// ---------- CHECK LOGIN STATUS FIRST ----------
+  const loggedInUser = localStorage.getItem('sukeshLoggedInUser');
+  if (!loggedInUser) {
+    // Not logged in → redirect to login page
+    window.location.href = 'login.html';
+  }
+
+  // 2. Cart functions (same localStorage key as homepage)
+  function getCart() {
+    return JSON.parse(localStorage.getItem('sukeshCart')) || [];
+  }
+
+  function saveCart(cart) {
+    localStorage.setItem('sukeshCart', JSON.stringify(cart));
+  }
+
+  function formatPrice(p) {
+    return '₹' + p;
+  }
+
+  function renderCart() {
+    const cart = getCart();
+    const container = document.getElementById('cartContainer');
+    const emptyMsg = document.getElementById('emptyCartMessage');
+
+    if (cart.length === 0) {
+      container.innerHTML = '';
+      emptyMsg.classList.remove('d-none');
+      return;
+    }
+
+    emptyMsg.classList.add('d-none');
+
+    let html = `
+      <div class="table-responsive">
+        <table class="table cart-table align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+
+    let overallTotal = 0;
+
+    cart.forEach(item => {
+      const itemTotal = item.price * item.quantity;
+      overallTotal += itemTotal;
+
+      html += `
+        <tr data-id="${item.id}">
+          <td>
+            <div class="d-flex align-items-center gap-3">
+              <img src="${item.image}" alt="${item.name}" class="cart-item-img" onerror="this.src='https://via.placeholder.com/80?text=Image'">
+              <span>${item.name}</span>
+            </div>
+          </td>
+          <td>${formatPrice(item.price)}</td>
+          <td>
+            <input type="number" min="1" value="${item.quantity}" class="form-control quantity-input" style="width:80px;" onchange="updateQuantity('${item.id}', this.value)">
+          </td>
+          <td class="fw-semibold">${formatPrice(itemTotal)}</td>
+          <td>
+            <button class="btn btn-sm btn-success rounded-pill me-2" onclick="buyNow('${item.id}')">Buy Now</button>
+            <button class="btn btn-sm btn-outline-danger rounded-circle" onclick="removeItem('${item.id}')"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>
+      `;
+    });
+
+    html += `
+          </tbody>
+        </table>
+      </div>
+      <div class="row mt-4">
+        <div class="col-md-6 offset-md-6">
+          <div class="card summary-card p-4">
+            <h5 class="fw-semibold">Cart Summary</h5>
+            <hr>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Subtotal</span>
+              <span class="fw-bold">${formatPrice(overallTotal)}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+              <span>Delivery</span>
+              <span class="text-success">Free</span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between mb-4">
+              <span class="h6">Total</span>
+              <span class="h5 fw-bold text-primary">${formatPrice(overallTotal)}</span>
+            </div>
+            <button onclick="buyAll()" class="btn btn-primary btn-lg rounded-pill w-100">Buy All</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    container.innerHTML = html;
+  }
+
+  // Update quantity
+  window.updateQuantity = function(id, newQty) {
+    let cart = getCart();
+    const item = cart.find(i => i.id == id);
+    if (item) {
+      newQty = parseInt(newQty);
+      if (newQty < 1) newQty = 1;
+      item.quantity = newQty;
+      saveCart(cart);
+      renderCart();
+    }
+  };
+
+  // Remove item
+  window.removeItem = function(id) {
+    let cart = getCart().filter(i => i.id != id);
+    saveCart(cart);
+    renderCart();
+  };
+
+  // Buy single item
+  window.buyNow = function(id) {
+    let cart = getCart();
+    const item = cart.find(i => i.id == id);
+    if (item) {
+      localStorage.setItem('sukeshCheckout', JSON.stringify([item]));
+      window.location.href = 'checkout.html';
+    }
+  };
+
+  // Buy all items
+  window.buyAll = function() {
+    let cart = getCart();
+    localStorage.setItem('sukeshCheckout', JSON.stringify(cart));
+    window.location.href = 'checkout.html';
+  };
+
+  // Initial render
+  renderCart();
+// Check if user is logged in
+window.onload = function () {
+let loggedIn = localStorage.getItem("isLoggedIn");
+
+if (loggedIn === "true") {
+document.getElementById("logoutBtn").style.display = "block";
+} else {
+window.location.href = "login.html";
+}
+};
+
+// ---------- LOGOUT FUNCTION ----------
+  window.logout = function() {
+    localStorage.removeItem('sukeshLoggedInUser');
+    localStorage.removeItem('isLoggedIn');
+    alert('Logged out successfully');
+    window.location.href = 'login.html';
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register · Sukesh Stationaries</title>
+  <!-- Bootstrap 5 CSS + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    body { background: #f0f2f5; }
+    .register-card {
+      max-width: 550px;
+      margin: 2rem auto;
+      border: none;
+      border-radius: 1.5rem;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+    .btn-custom { border-radius: 2rem; padding: 0.6rem 1.2rem; }
+    /* Full height layout to push footer down */
+    html, body { height: 100%; margin: 0; display: flex; flex-direction: column; }
+    .content { flex: 1; }
+    footer { margin-top: auto; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">SUKESH STATIONARIES</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<div class="content">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="register-card card p-4">
+          <h3 class="text-center mb-4"><i class="bi bi-person-plus me-2"></i>Create Account</h3>
+          <form id="registerForm" novalidate>
+            <!-- Full Name -->
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+              <div class="invalid-feedback">Full name is required.</div>
+            </div>
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address</label>
+              <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control" id="password" placeholder="At least 8 characters" required>
+              <div class="invalid-feedback">Password must be at least 8 characters.</div>
+            </div>
+            <!-- Confirm Password -->
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" required>
+              <div class="invalid-feedback">Passwords do not match.</div>
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary btn-custom">Register</button>
+            </div>
+            <p class="text-center mt-3 mb-0">
+              Already have an account? <a href="login.html">Login here</a>
+            </p>
+          </form>
+          <!-- Error / success messages -->
+          <div id="registerError" class="alert alert-danger mt-3 d-none" role="alert"></div>
+          <div id="registerSuccess" class="alert alert-success mt-3 d-none" role="alert">
+            Registration successful! Redirecting to home...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="bg-dark text-white-50 pt-5 pb-3 mt-5">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-12 text-center">
+        <h5 class="text-white">Sukesh Stationaries</h5>
+        <p class="small">Your one-stop online stationery shop for Tiruppur district.<br> We deliver to every village and town with love.</p>
+        <hr class="border-secondary">
+        <div class="small">© 2025 Sukesh Stationaries — Serving Tiruppur district only.</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  (function() {
+    // ---------- Check if already logged in ----------
+    const loggedInUser = localStorage.getItem('sukeshLoggedInUser');
+    if (loggedInUser) {
+      // Already logged in → redirect to home page
+      window.location.href = 'main_page.html';
+      return;
+    }
+
+    // ---------- Helper functions ----------
+    function getUsers() {
+      return JSON.parse(localStorage.getItem('sukeshUsers')) || [];
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem('sukeshUsers', JSON.stringify(users));
+    }
+
+    // DOM elements
+    const form = document.getElementById('registerForm');
+    const fullNameInput = document.getElementById('fullName');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirmPassword');
+    const errorDiv = document.getElementById('registerError');
+    const successDiv = document.getElementById('registerSuccess');
+
+    // Validation helper
+    function validateField(input, condition, errorMsg) {
+      const isValid = condition(input.value.trim());
+      if (isValid) {
+        input.classList.remove('is-invalid');
+        input.classList.add('is-valid');
+      } else {
+        input.classList.remove('is-valid');
+        input.classList.add('is-invalid');
+        const feedback = input.nextElementSibling;
+        if (feedback && feedback.classList.contains('invalid-feedback')) {
+          feedback.textContent = errorMsg;
+        }
+      }
+      return isValid;
+    }
+
+    // Validation rules
+    const isNotEmpty = (val) => val !== '';
+    const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const isPasswordLongEnough = (pwd) => pwd.length >= 8;
+    const doPasswordsMatch = () => passwordInput.value.trim() === confirmInput.value.trim();
+
+    // Real-time validation events
+    fullNameInput.addEventListener('input', () => {
+      validateField(fullNameInput, isNotEmpty, 'Full name is required.');
+    });
+    emailInput.addEventListener('input', () => {
+      validateField(emailInput, isValidEmail, 'Enter a valid email address.');
+    });
+    passwordInput.addEventListener('input', () => {
+      validateField(passwordInput, isPasswordLongEnough, 'Password must be at least 8 characters.');
+      if (confirmInput.value.trim() !== '') {
+        validateField(confirmInput, () => doPasswordsMatch(), 'Passwords do not match.');
+      }
+    });
+    confirmInput.addEventListener('input', () => {
+      validateField(confirmInput, () => doPasswordsMatch(), 'Passwords do not match.');
+    });
+
+    // Form submission
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      // Reset messages
+      errorDiv.classList.add('d-none');
+      successDiv.classList.add('d-none');
+
+      // Validate all fields
+      const isNameValid = validateField(fullNameInput, isNotEmpty, 'Full name is required.');
+      const isEmailValid = validateField(emailInput, isValidEmail, 'Enter a valid email address.');
+      const isPasswordValid = validateField(passwordInput, isPasswordLongEnough, 'Password must be at least 8 characters.');
+      const isConfirmValid = validateField(confirmInput, () => doPasswordsMatch(), 'Passwords do not match.');
+
+      if (!isNameValid || !isEmailValid || !isPasswordValid || !isConfirmValid) {
+        const firstInvalid = form.querySelector('.is-invalid');
+        if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const name = fullNameInput.value.trim();
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passwordInput.value.trim();
+
+      const users = getUsers();
+      // Check duplicate email
+      if (users.some(user => (user.email || '').toLowerCase() === email)) {
+        errorDiv.textContent = 'You are already registered. Please login.';
+        errorDiv.classList.remove('d-none');
+        emailInput.classList.remove('is-valid');
+        return;
+      }
+
+      // Create new user
+      const newUser = { name, email, password };
+      users.push(newUser);
+      saveUsers(users);
+
+      // Auto-login: store logged in user (without password)
+      const { password: _, ...loggedUser } = newUser;
+      localStorage.setItem('sukeshLoggedInUser', JSON.stringify(loggedUser));
+      localStorage.setItem('isLoggedIn', 'true');
+
+      // Show success message and redirect after 1.5 seconds
+      successDiv.classList.remove('d-none');
+      // Clear form fields (optional)
+      form.reset();
+      // Remove validation styles
+      [fullNameInput, emailInput, passwordInput, confirmInput].forEach(inp => {
+        inp.classList.remove('is-valid', 'is-invalid');
+      });
+
+      setTimeout(() => {
+        window.location.href = 'main_page.html';
+      }, 1500);
+    });
+  })();
+</script>
+</body>
+</html>
